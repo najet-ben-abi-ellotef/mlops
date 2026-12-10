@@ -1,0 +1,45 @@
+
+# ==========================================================
+# DOCKER COMPOSE : CONFIGURATION DE JENKINS
+# ==========================================================
+
+# Un seul service : le serveur Jenkins
+services:
+
+  jenkins:
+
+    # Construire l'image à partir du Dockerfile situé dans le dossier courant
+    build: .
+
+    # Nom du conteneur
+    container_name: jenkins
+
+    # Utiliser root pour accéder au socket Docker (configuration du TP)
+    user: root
+
+    # Exposer les ports
+    ports:
+      # Interface web Jenkins : http://localhost:8081
+      - "8081:8080"
+
+    # Volumes
+    volumes:
+
+      # Conserver la configuration et l'historique de Jenkins
+      - jenkins-data:/var/jenkins_home
+
+      # Partager le moteur Docker de la machine hôte avec Jenkins
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    # Redémarrer automatiquement sauf arrêt manuel
+    restart: unless-stopped
+
+
+# ==========================================================
+# VOLUMES PERSISTANTS
+# ==========================================================
+
+volumes:
+
+  # Volume pour conserver les données Jenkins
+  jenkins-data:
